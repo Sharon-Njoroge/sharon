@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>/* General Reset */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    padding-bottom: 60px; /* Space for fixed footer */
+}
+
+/* Navbar Style */
+.navbar {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: hidden; /* Clear floats */
+}
+
+.nav-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.logo {
+    float: left;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    float: right;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline-block;
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+}
+
+/* Product Section */
+.main-container {
+    width: 95%;
+    margin: 30px auto;
+    text-align: center; /* Important for inline-block centering */
+}
+
+.section-title {
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Product Card */
+.product-card {
+    display: inline-block;
+    width: 23%; /* Default 4 per row */
+    margin: 10px 0.5%;
+    background: white;
+    border: 1px solid #ddd;
+    vertical-align: top;
+    box-sizing: border-box;
+    transition: transform 0.3s;
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    display: block;
+}
+
+/* Hover Overlay */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.view-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.product-card:hover .overlay {
+    opacity: 1;
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.price {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Icon Hovers */
+.card-icons i {
+    font-size: 1.2rem;
+    margin: 10px 10px;
+    color: #7f8c8d;
+    transition: color 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.card-icons i:hover {
+    color: #e74c3c;
+    transform: scale(1.3);
+}
+
+/* Footer Style */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9rem;
+}
+
+/* --- PART III: Responsive Design --- */
+
+/* Extra large devices (1200px and up) - 6 per row */
+@media (min-width: 1200px) {
+    .product-card { width: 15.5%; }
+}
+
+/* Large devices (992px to 1199px) - 4 per row */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .product-card { width: 23%; }
+}
+
+/* Medium devices (768px to 991px) - 2 per row */
+@media (max-width: 991px) and (min-width: 768px) {
+    .product-card { width: 45%; }
+}
+
+/* Small devices (up to 767px) - 1 per row */
+@media (max-width: 767px) {
+    .product-card { width: 90%; display: block; margin: 20px auto; }
+    .logo, .nav-links { float: none; text-align: center; }
+    .nav-links { margin-top: 10px; }
+    .nav-links li { margin: 5px 10px; }
+}
+</style>
+    <title>Shopping Website</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><i class="fa-solid fa-rocket"></i> TechStore</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="products.html">Products</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Signup</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <h1 class="section-title">Our Featured Products</h1>
+        
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://via.placeholder.com/300" alt="Product 1">
+                    <div class="overlay">
+                        <button class="view-btn">Quick View</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Wireless Headphones</h3>
+                    <p class="price">$120.00</p>
+                    <div class="card-icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://via.placeholder.com/300" alt="Product 2">
+                    <div class="overlay">
+                        <button class="view-btn">Quick View</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Smart Watch</h3>
+                    <p class="price">$250.00</p>
+                    <div class="card-icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://via.placeholder.com/300" alt="Product 3">
+                    <div class="overlay">
+                        <button class="view-btn">Quick View</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Bluetooth Speaker</h3>
+                    <p class="price">$45.00</p>
+                    <div class="card-icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://via.placeholder.com/300" alt="Product 4">
+                    <div class="overlay">
+                        <button class="view-btn">Quick View</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3>Gaming Mouse</h3>
+                    <p class="price">$60.00</p>
+                    <div class="card-icons">
+                        <i class="fa-regular fa-heart"></i>
+                        <i class="fa-solid fa-cart-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Developer Name | Built with Basic CSS</p>
+    </footer>
+
+</body>
+</html>
